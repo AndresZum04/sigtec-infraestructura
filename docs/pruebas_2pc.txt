@@ -1,0 +1,19 @@
+# Pruebas reales del coordinador 2PC · 2026-11-29T08:57:22Z
+# Windows 11 · Docker Desktop · PostgreSQL 16 + PostGIS 3.4 · seis nodos locales
+# Comando: python pruebas/test_2pc.py
+
+test_01_instalacion_y_privilegios_minimos (__main__.Pruebas2PC.test_01_instalacion_y_privilegios_minimos) ... ok
+test_02_traslado_completo_y_replicado (__main__.Pruebas2PC.test_02_traslado_completo_y_replicado) ... ok
+test_03_lote_es_atomico_si_un_campus_vota_no (__main__.Pruebas2PC.test_03_lote_es_atomico_si_un_campus_vota_no) ... ok
+test_04_propiedad_y_validacion_antes_de_iniciar (__main__.Pruebas2PC.test_04_propiedad_y_validacion_antes_de_iniciar) ... ok
+test_05_caida_antes_de_decidir_bloquea_y_recupera_con_abort_presunto (__main__.Pruebas2PC.test_05_caida_antes_de_decidir_bloquea_y_recupera_con_abort_presunto) ... ok
+test_06_caida_tras_decidir_y_reinicio_del_participante (__main__.Pruebas2PC.test_06_caida_tras_decidir_y_reinicio_del_participante) ... ok
+test_07_caida_durante_la_confirmacion (__main__.Pruebas2PC.test_07_caida_durante_la_confirmacion) ... ok
+test_08_participante_caido_en_fase_1 (__main__.Pruebas2PC.test_08_participante_caido_en_fase_1) ... ok
+test_09_gid_sin_bitacora_se_revierte (__main__.Pruebas2PC.test_09_gid_sin_bitacora_se_revierte) ... ok
+test_10_rama_confirmada_sin_evidencia_pasa_a_revision (__main__.Pruebas2PC.test_10_rama_confirmada_sin_evidencia_pasa_a_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 34.946s
+
+OK

@@ -1,5 +1,23 @@
 # Historial de versiones
 
+## 2PC y recuperación integral (Brady) — 2026-11-29
+
+Compatible con el contrato v1.0.0: no cambia vistas, columnas, autenticación ni
+el complemento.
+
+- Coordinador 2PC en el central con bitácora durable `sigtec_2pc` y abort presunto.
+- Traslado atómico de objetos entre campus y lotes institucionales multi-campus,
+  escritos por cada campus en su esquema a través de las vistas y disparadores v1.
+- Registro local por participante, rol `sigtec_coordinador` de privilegio mínimo
+  y recuperación de transacciones en duda; simulación de fallos con `--fallo`.
+- Recuperación integral de un campus (reconstrucción y PITR) sobre los scripts de
+  Andrés: roles, vistas, permisos, estilos, procedencia, 2PC y secuencia.
+- Se resuelven las ramas 2PC antes de resincronizar tras un PITR (un slot lógico
+  espera a las transacciones preparadas).
+- `preparar --sin-qgis`, estilos desde QML sin PyQGIS y espera del servidor
+  definitivo en `infra.sh` (carrera con `initdb` y rutas de Git Bash en Windows).
+- 10 pruebas reales de 2PC, 8 pruebas sin bases en CI y escenario PITR + 2PC.
+
 ## 1.0.0 — 2026-11-15
 
 Primera entrega individual de Kay, integrada con la infraestructura de Andrés.

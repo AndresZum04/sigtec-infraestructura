@@ -21,7 +21,10 @@ La preparación genera cuentas locales propias de cada instalación. No copiar
 - Aplicar cambios de esquema en cada nodo: la replicación lógica no replica DDL.
 - Escribir únicamente en el esquema original del nodo propietario.
 - Versionar las migraciones SQL y ejecutar contrato y pruebas antes de fusionar.
-- Documentar los cambios de 2PC y recuperación en los archivos del equipo.
+- Documentar los cambios de 2PC y recuperación en `docs/TRANSACCIONES_2PC.md` y
+  `docs/RECUPERACION_INTEGRAL.md`; ejecutar `python pruebas/test_2pc.py`.
+- Las operaciones globales entre campus pasan por el coordinador 2PC; ningún nodo
+  escribe en las copias de otro campus.
 
 ## Cambios del complemento
 

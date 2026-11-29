@@ -1,0 +1,20 @@
+{
+  "descripcion": "DEMO 2PC · Programa institucional de accesibilidad: una rampa por campus. Se registran todas o ninguna. Coordenadas aproximadas, no es un inventario oficial.",
+  "operaciones": [
+    {"campus": "cartago", "tema": "accesibilidad", "accion": "insertar",
+     "atributos": {"tipo": "rampa", "descripcion": "DEMO 2PC · rampa del programa institucional"},
+     "geom_wkt": "LINESTRING(509586 1089785, 509592 1089785)"},
+    {"campus": "sanjose", "tema": "accesibilidad", "accion": "insertar",
+     "atributos": {"tipo": "rampa", "descripcion": "DEMO 2PC · rampa del programa institucional"},
+     "geom_wkt": "LINESTRING(491776 1098997, 491782 1098997)"},
+    {"campus": "sancarlos", "tema": "accesibilidad", "accion": "insertar",
+     "atributos": {"tipo": "rampa", "descripcion": "DEMO 2PC · rampa del programa institucional"},
+     "geom_wkt": "LINESTRING(444009 1145913, 444015 1145913)"},
+    {"campus": "alajuela", "tema": "accesibilidad", "accion": "insertar",
+     "atributos": {"tipo": "rampa", "descripcion": "DEMO 2PC · rampa del programa institucional"},
+     "geom_wkt": "LINESTRING(476804 1107553, 476810 1107553)"},
+    {"campus": "limon", "tema": "accesibilidad", "accion": "insertar",
+     "atributos": {"tipo": "rampa", "descripcion": "DEMO 2PC · rampa del programa institucional"},
+     "geom_wkt": "LINESTRING(606345 1105789, 606351 1105789)"}
+  ]
+}

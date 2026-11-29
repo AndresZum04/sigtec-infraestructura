@@ -24,6 +24,9 @@ def main():
                      and file.suffix != ".pyc" and not file.name.endswith("~"))
     accounts = ROOT / ".local/cuentas_demo.json"
     encoded = [password.encode() for password in json.loads(accounts.read_text()).values()] if accounts.exists() else []
+    coordinator = ROOT / ".local/coordinador_2pc.json"
+    if coordinator.exists():  # contraseña del rol del coordinador 2PC
+        encoded += [password.encode() for password in json.loads(coordinator.read_text()).values()]
 
     def inspect(data, name):
         if any(password in data for password in encoded):

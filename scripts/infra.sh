@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Compatible con el Bash 3.2 de macOS; los scripts originales usan Bash 4+.
 set -euo pipefail
+export MSYS_NO_PATHCONV=1   # Git Bash en Windows: no convertir rutas del contenedor
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 
@@ -38,6 +39,14 @@ case "${1:-status}" in
       chmod a-x "$ROOT/.local/init/30_nodo.sh"
     fi
     compose up -d --wait --wait-timeout 240
+    for node in central cartago sanjose sancarlos alajuela limon; do
+      # Durante initdb el servidor temporal solo escucha en el socket local;
+      # se espera al servidor definitivo (TCP) para no consultar a medio iniciar.
+      for _ in $(seq 1 120); do
+        docker exec "sigtec-$node" pg_isready -q -h 127.0.0.1 -U postgres -d sigtec && break
+        sleep 1
+      done
+    done
     for node in central cartago sanjose sancarlos alajuela limon; do
       # Completa también una inicialización anterior que se interrumpió en el .sh.
       if [[ "$(sql "$node" "SELECT to_regprocedure('public.campus_local()') IS NOT NULL;")" != t ]]; then

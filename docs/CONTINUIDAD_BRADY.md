@@ -68,6 +68,19 @@ La replicación lógica no replica DDL. Aplicá las vistas, funciones y permisos
 los nodos correspondientes, y versioná cada migración. Si necesitás cambiar la
 interfaz pública, conservá un alias compatible o acordá un contrato mayor nuevo.
 
+## Estado de la continuación — 29 de noviembre de 2026
+
+Completado sobre esta base, sin cambiar el contrato v1:
+
+- 2PC: [`docs/TRANSACCIONES_2PC.md`](TRANSACCIONES_2PC.md), `scripts/coordinador_2pc.py`,
+  `integracion/03_2pc_central.sql` y `04_2pc_participante.sql`.
+- Pruebas propias: `pruebas/test_2pc.py` (10 reales), `pruebas/test_2pc_fuentes.py` (CI)
+  y `pruebas/escenario_pitr_2pc.py`.
+- Recuperación integral con roles, vistas, permisos, estilos y 2PC:
+  [`docs/RECUPERACION_INTEGRAL.md`](RECUPERACION_INTEGRAL.md).
+- Sección del informe: [`docs/SECCION_DOCUMENTO_BRADY.md`](SECCION_DOCUMENTO_BRADY.md);
+  bloque del video en el guion de demostración.
+
 ## 5. Estado al recibir
 
 La entrega de Kay incluye software, datos de referencia, documentación, contrato

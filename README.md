@@ -6,9 +6,11 @@ Complemento de QGIS para autenticar usuarios contra un nodo central, conectarlos
 al campus autorizado y administrar ocho capas geográficas institucionales.
 Integra los seis nodos PostgreSQL/PostGIS del repositorio de Andrés.
 
-**Para Brady:** comenzar por el [contrato v1](docs/CONTRATO_BRADY.md) y la
-[guía de continuidad](docs/CONTINUIDAD_BRADY.md). La interfaz ya está implementada;
-puede continuar con 2PC manteniendo ese contrato.
+**Transacciones distribuidas y recuperación (Brady):** traslados entre campus y
+lotes institucionales atómicos con 2PC coordinado desde el central, recuperación
+de transacciones en duda y recuperación integral de nodos (reconstrucción y PITR).
+Ver [diseño 2PC](docs/TRANSACCIONES_2PC.md) y [recuperación integral](docs/RECUPERACION_INTEGRAL.md).
+Mantiene el [contrato v1](docs/CONTRATO_BRADY.md) sin cambios.
 
 ![Vista de referencia de San Carlos](docs/mapa_san_carlos.svg)
 
@@ -57,6 +59,16 @@ Si se desea preparar las bases sin copiar el complemento al perfil:
 bash sigtec.sh preparar --sin-instalar
 ```
 
+En un equipo sin QGIS (por ejemplo Windows solo con Docker y Python con
+`psycopg2-binary`) se pueden preparar los seis nodos, los estilos desde los QML
+del paquete y el coordinador 2PC; se omiten la importación OSM y las pruebas QGIS:
+
+```sh
+python -m pip install psycopg2-binary
+bash sigtec.sh preparar --sin-qgis
+bash sigtec.sh verificar --sin-qgis
+```
+
 El ZIP del complemento se puede instalar desde **Complementos → Administrar e
 instalar complementos → Instalar a partir de ZIP**, seleccionando
 `dist/SIGTEC_QGIS.zip`. Activar **SIG-TEC** después de instalarlo.
@@ -95,6 +107,12 @@ pueden consultarse sin ese fondo.
 | `bash sigtec.sh verificar` | Validar contrato y ejecutar pruebas funcionales reales |
 | `bash sigtec.sh respaldar central` | Respaldo lógico, físico y de roles del central |
 | `bash sigtec.sh respaldar sancarlos` | Respaldo equivalente del nodo de San Carlos |
+| `bash sigtec.sh 2pc estado` | Ramas 2PC preparadas y bitácora del coordinador |
+| `bash sigtec.sh 2pc trasladar --tema T --id N --destino C` | Traslado atómico de un objeto a otro campus |
+| `bash sigtec.sh 2pc lote archivo.json` | Lote institucional atómico en varios campus |
+| `bash sigtec.sh 2pc recuperar` | Resolver transacciones distribuidas en duda |
+| `bash sigtec.sh recuperar reconstruir <nodo> --confirmar` | Reconstrucción integral de un campus perdido |
+| `bash sigtec.sh recuperar pitr <nodo> <base> "<instante>" --confirmar` | PITR integral de un campus |
 | `bash sigtec.sh detener` | Detener conservando los datos |
 
 Los nombres de nodo son `central`, `cartago`, `sanjose`, `sancarlos`, `alajuela` y
@@ -147,7 +165,10 @@ puerto 5432. El nodo central de autenticación es distinto del campus de Cartago
 | [Verificación](docs/VERIFICACION.md) | Evidencias reales y límites de las pruebas |
 | [Datos y procedencia](datos/README.md) | Clasificación, atribución y límites del inventario |
 | [Sección del informe](docs/SECCION_DOCUMENTO_KAY.md) | Texto técnico listo para integrar al documento grupal |
-| [Guion de demostración](docs/GUION_DEMOSTRACION.md) | Preparado; el video aún no se graba |
+| [Transacciones 2PC](docs/TRANSACCIONES_2PC.md) | Diseño, protocolo, fallos, recuperación y límites (Brady) |
+| [Recuperación integral](docs/RECUPERACION_INTEGRAL.md) | Reconstrucción y PITR de un nodo con todo lo no replicado (Brady) |
+| [Sección del informe · Brady](docs/SECCION_DOCUMENTO_BRADY.md) | Texto técnico de 2PC y recuperación para el documento grupal |
+| [Guion de demostración](docs/GUION_DEMOSTRACION.md) | Bloques de QGIS y de 2PC/recuperación para el video |
 | [Contribución](CONTRIBUTING.md) | Reglas de desarrollo e integración |
 | [Avisos de terceros](THIRD_PARTY_NOTICES.md) | Autoría y fuentes |
 
@@ -162,9 +183,10 @@ Las cuentas se generan para cada instalación. La contraseña administrativa
 `sigtec2026` pertenece al entorno local de desarrollo del repositorio original;
 no es una cuenta institucional. `.local/`, WAL y respaldos no se publican.
 
-La compatibilidad del contrato y la integración funcional están probadas. Las
-pruebas no acreditan un despliegue institucional, 2PC ni una nueva recuperación
-integral por PITR de la versión final del grupo.
+La compatibilidad del contrato y la integración funcional están probadas. 2PC
+cuenta con 10 pruebas reales y la recuperación integral con pruebas destructivas
+de reconstrucción y PITR (ver [verificación](docs/VERIFICACION.md)). No se acredita
+un despliegue institucional.
 
 ## Distribución
 

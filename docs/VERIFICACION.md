@@ -1,5 +1,44 @@
 # Verificación de la entrega de Kay · v1.0.0
 
+## 2PC y recuperación integral (Brady) — 29 de noviembre de 2026
+
+Entorno: Windows 11, Docker Desktop 29.8, PostgreSQL 16 + PostGIS 3.4, Git Bash,
+Python 3.11 con psycopg2. Sin QGIS en este equipo: se preparó con
+`bash sigtec.sh preparar --sin-qgis` (estilos desde los QML del paquete, sin OSM).
+
+- **10 pruebas reales de 2PC aprobadas** contra los seis nodos:
+  [`pruebas_2pc.txt`](pruebas_2pc.txt). Incluyen procesos coordinadores que
+  terminan en mitad del protocolo, el reinicio de un contenedor con una rama
+  preparada y un campus detenido durante la fase 1.
+- **8 pruebas sin bases** del coordinador (`pruebas/test_2pc_fuentes.py`), añadidas a CI.
+- **Pérdida total de San Carlos** (contenedor y volumen destruidos) y recuperación
+  integral: [`recuperacion_sancarlos_verificada.json`](recuperacion_sancarlos_verificada.json).
+- **PITR de Limón con un traslado 2PC preparado en el instante**:
+  [`pitr_limon_verificado.json`](pitr_limon_verificado.json).
+- Contrato v1 válido en 6/6 nodos después de cada recuperación; las 6 pruebas de
+  fuentes y las 4 del paquete integrado siguen aprobadas.
+
+| Prueba 2PC | Qué acredita |
+|---|---|
+| Instalación y privilegios | Rol en seis nodos; el coordinador solo escribe el esquema propio de cada campus |
+| Traslado completo | DELETE en origen + INSERT en destino, id del nuevo rango, mismos atributos y geometría, replicado |
+| Lote con un voto NO | Una geometría inválida en un campus revierte la rama ya preparada de otro |
+| Validación previa | Ids de otro campus, columnas automáticas y temas desconocidos se rechazan antes de iniciar |
+| Caída antes de decidir | Ramas preparadas bloquean el objeto; la gracia protege al coordinador activo; abort presunto |
+| Caída tras decidir + reinicio | La rama preparada sobrevive al reinicio del servidor; la recuperación confirma |
+| Caída durante la fase 2 | Una rama confirmada y otra preparada; la recuperación completa el COMMIT |
+| Campus caído en fase 1 | Voto NO, ninguna rama queda preparada, el origen conserva el objeto |
+| gid sin bitácora | Rama huérfana revertida |
+| COMMIT sin evidencia | La transacción pasa a `revision` y la rama a `perdido` |
+
+Hallazgos corregidos durante la verificación: carrera de `infra.sh` con el
+servidor temporal de `initdb` y conversión de rutas de Git Bash; `with conexion`
+de psycopg2 2.9 abre un bloque transaccional incompatible con `COMMIT PREPARED`;
+el slot lógico de `resincronizar.sh` espera a las ramas preparadas restauradas por
+un PITR; hashes de procedencia alterados por CRLF al clonar en Windows.
+
+No verificado en este equipo: pruebas de QGIS (requieren PyQGIS) e importación OSM.
+
 ## Cierre individual v1.0.0 — 15 de noviembre de 2026
 
 El contrato v1 se validó contra las seis bases. La entrega añade seis pruebas
@@ -91,8 +130,9 @@ reales del campus. Para preparar este entorno desde cero, seguir el README.
   propia comprobación de instalación y rutas de QGIS.
 - Los datos son comunitarios, con atributos desconocidos y capas vacías de
   iluminación y accesibilidad. Requieren validación y captura del campus.
-- Las pruebas no acreditan 2PC, PITR, recuperación de un nodo, resistencia a
-  particiones de red, alta concurrencia ni un despliegue institucional.
+- Las pruebas de esta sección (Kay) no acreditan 2PC ni recuperación; esas se
+  acreditan arriba. No se probaron particiones de red, alta concurrencia ni un
+  despliegue institucional.
 - El contrato SQL de referencia debe coordinarse con Brady antes de fusionar
   implementaciones. La recuperación integral debe incluir roles, vistas,
   permisos, procedencia y la distribución de estilos.

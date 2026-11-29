@@ -10,3 +10,5 @@
 *.zip binary
 *.qgz binary
 *.png binary
+# Copia de procedencia de Andrés: sus hashes se calculan con LF también en Windows
+docs/infraestructura_original/** text eol=lf

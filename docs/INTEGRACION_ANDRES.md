@@ -92,12 +92,12 @@ de Andrés, revisar suscripciones/slots y reaplicar el contrato QGIS mediante
 `preparar`. Los scripts de resincronización originales pueden truncar copias;
 se ejecutan como una operación de recuperación explícita, nunca al iniciar QGIS.
 
-Este trabajo verifica la creación y contenido de los respaldos añadidos. No
-equivale a una nueva prueba integral de PITR ni de caída de un nodo. El equipo
-debe realizar esa demostración con la versión final del proyecto.
+Este trabajo verifica la creación y contenido de los respaldos añadidos. La
+prueba integral de PITR y de pérdida de un nodo se realizó después con
+`bash sigtec.sh recuperar`; ver [recuperación integral](RECUPERACION_INTEGRAL.md).
 
 ## Límite de esta integración
 
 El adaptador SQL de vistas y autenticación sigue separado para coordinarlo con
-Brady. La integración con Andrés está operativa; esto no implementa 2PC ni
-convierte los datos OSM en un inventario oficial del campus.
+Brady. La integración con Andrés está operativa. 2PC se implementa por separado
+([diseño](TRANSACCIONES_2PC.md)); los datos OSM no son un inventario oficial.

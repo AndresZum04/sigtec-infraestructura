@@ -1,0 +1,23 @@
+{
+  "nodo": "limon",
+  "tipo": "pitr",
+  "instante": "2026-11-29 08:55:41.049458+00",
+  "base": "base_20261129_025516",
+  "cluster": true,
+  "contrato": true,
+  "ramas_preparadas": 0,
+  "revision_2pc": 0,
+  "verificado_en_utc": "2026-11-29T08:56:50.338127+00:00",
+  "escenario_2pc": {
+    "instante": "2026-11-29 08:55:41.049458+00",
+    "gid_en_vuelo": "sigtec2pc_cc42334dd21d43f08afc43d8ba182a78",
+    "base": "base_20261129_025516",
+    "A_restaurado": true,
+    "B_descartado": true,
+    "M_no_reaparece_en_limon": true,
+    "M_una_vez_en_cartago": true,
+    "rama_preparada_resuelta": true,
+    "bitacora": "completada",
+    "correcto": true
+  }
+}
