@@ -1,6 +1,7 @@
 # Entrega individual de Kay · versión 1.0.0
 
-Fecha: 15 de noviembre de 2026. Campus inicial: San Carlos.
+Entrega inicial: 15 de noviembre de 2026. Estado integrado: 30 de noviembre de 2026.
+Campus inicial: San Carlos.
 
 ## Alcance entregado
 
@@ -15,7 +16,7 @@ Fecha: 15 de noviembre de 2026. Campus inicial: San Carlos.
 | Datos de referencia | Importación reproducible terminada | 358 objetos OSM con procedencia y auditoría geométrica |
 | Manual y contrato para Brady | Entregados | README, contrato JSON, contrato técnico y guía de continuidad |
 | Paquetes de distribución | Generables desde los fuentes | Scripts y SHA-256 |
-| Video | Excluido de esta versión por solicitud de Kay | Guion preparado para la etapa grupal |
+| Video grupal | Pendiente de grabación | Guía de máximo 10 minutos en `docs/GUION_DEMOSTRACION.md` |
 
 ## Aceptación técnica
 
@@ -41,13 +42,18 @@ El enunciado no fija un número mínimo de objetos por capa. Esta entrega cubre
 la interfaz y la administración de las ocho capas con datos de referencia
 documentados; no certifica un levantamiento de campo.
 
-## Continuidad del equipo
+## Estado integrado del equipo
 
-Brady recibe el contrato v1 y una implementación funcional de vistas/disparadores.
-Su trabajo posterior es integrar las transacciones distribuidas / 2PC y mantener
-la compatibilidad del contrato. El equipo debe cerrar la prueba integral de
-recuperación, reunir sus secciones del documento y grabar el video final.
+La infraestructura de Andrés, el complemento y el contrato de Kay, y las
+transacciones distribuidas/recuperación de Brady están integrados en `main`.
+Las vistas y los disparadores mantienen la interfaz v1; el informe grupal está
+en `docs/Documentacion_SIGTEC.docx` y `docs/Documentacion_SIGTEC.pdf`.
 
-La entrega individual de software y documentación de Kay queda preparada para
-esa integración. Este estado no declara terminado todo el proyecto grupal ni
-anticipa la calificación del profesor.
+El 30 de noviembre se aprobaron las 11 pruebas reales de QGIS y las 10 de 2PC
+sobre la instalación integrada de Mac, además de 18 comprobaciones de fuentes
+y distribución. La reconstrucción y el PITR tienen evidencias de Brady del
+29 de noviembre; no se repitieron esas pruebas destructivas en Mac.
+
+El componente de Kay queda integrado y verificado. Para la entrega grupal falta
+grabar el video, incorporar su enlace al informe y entregar los archivos en
+Moodle. Ver [guía de grabación](GUION_DEMOSTRACION.md).

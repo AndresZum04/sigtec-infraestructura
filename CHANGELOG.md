@@ -1,5 +1,13 @@
 # Historial de versiones
 
+## Cierre de documentación integrada — 2026-11-30
+
+- README y guías actualizados para `main`, proyecto único y 2PC ya integrado.
+- Rutas de respaldos y paquete corregidas; informe grupal Word/PDF enlazado.
+- Guía integral del video con tiempos, pasos QGIS, 2PC y recuperación.
+- Revisión integrada en Mac: 39 pruebas aprobadas y contrato válido en seis nodos.
+- Video y enlace en el informe pendientes; los registros siguientes conservan su fecha histórica.
+
 ## 2PC y recuperación integral (Brady) — 2026-11-29
 
 Compatible con el contrato v1.0.0: no cambia vistas, columnas, autenticación ni

@@ -1,7 +1,7 @@
 # Desarrollo e integración del equipo
 
 La interfaz de integración está definida por `integracion/contrato_v1.json` y
-`docs/CONTRATO_BRADY.md`. La versión de esta entrega individual es `1.0.0`.
+`docs/CONTRATO_BRADY.md`. La versión del contrato y del complemento es `1.0.0`.
 
 ## Preparación
 
@@ -41,5 +41,6 @@ La preparación genera cuentas locales propias de cada instalación. No copiar
 sumas SHA-256. El paquete integrado incluye el código original de infraestructura
 y su procedencia, conservando la autoría de Andrés.
 
-La publicación de esta versión corresponde a la entrega de Kay. El video y la
-aceptación integral del equipo se registran por separado.
+El paquete integra los tres componentes y el informe Word/PDF. Antes de entregar,
+grabar el video de máximo 10 minutos, agregar su enlace al informe, regenerar
+PDF y paquete, y subir los entregables a Moodle. El push lo realiza Kay.

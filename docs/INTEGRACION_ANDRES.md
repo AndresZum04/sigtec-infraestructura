@@ -1,15 +1,16 @@
-# Integración de Andrés + Kay
+# Integración de Andrés, Kay y Brady
 
 La infraestructura y el complemento utilizan **las mismas seis instancias** de
 PostgreSQL/PostGIS. No hay una segunda base independiente para QGIS.
 
 ## Código incluido
 
-`infraestructura/` contiene los archivos originales del repositorio de Andrés.
-`docs/infraestructura_origen.json` identifica el commit y el hash de cada archivo.
-Los ajustes locales y la integración están fuera de esa carpeta.
+La infraestructura está en la raíz: `docker-compose.yml`, `init/` y los scripts
+originales en `scripts/`. QGIS y 2PC usan este mismo repositorio, sin repositorios
+anidados. `docs/infraestructura_origen.json` identifica el commit, los hashes y
+las rutas integradas de los archivos de Andrés.
 
-El paquete conjunto es `dist/SIGTEC_Andres_Kay_integrado.zip`. Ya incluye el código
+El paquete conjunto es `dist/SIGTEC_proyecto.zip`. Ya incluye el código
 de infraestructura: no requiere clonarlo por separado al descomprimirlo.
 Se excluyen `.git`, credenciales locales, volúmenes, WAL y respaldos.
 
@@ -26,9 +27,10 @@ El comando realiza, en orden:
 1. Inicia el Compose de Andrés, espera las bases e identifica cada nodo.
 2. Crea la replicación geográfica original si no está configurada.
 3. Aplica el contrato de acceso, vistas y permisos del complemento.
-4. Asegura `layer_styles` y su replicación, conservando estilos existentes.
-5. Importa la referencia OSM sin duplicar ni sobrescribir objetos ya importados.
-6. Copia el complemento al perfil local y comprueba los seis nodos.
+4. Instala la bitácora, el rol y los participantes 2PC de Brady.
+5. Asegura `layer_styles` y su replicación, conservando estilos existentes.
+6. Importa la referencia OSM sin duplicar ni sobrescribir objetos ya importados.
+7. Copia el complemento al perfil local y comprueba los seis nodos.
 
 `preparar` admite `--sin-datos`, `--sin-instalar` y
 `--qgis-python /ruta/al/python-de-QGIS`. En Mac detecta QGIS LTR automáticamente.
@@ -46,8 +48,10 @@ bash sigtec.sh detener
 
 `iniciar` y `detener` conservan los volúmenes. `estado` comprueba identidad,
 tablas, vistas, suscripciones, estilos y conteos. `verificar` ejecuta además las
-11 pruebas reales de QGIS. No se ejecutan `down -v`, truncados o restauraciones
-durante estos comandos.
+11 pruebas reales de QGIS y las 10 de 2PC. Estas últimas crean y eliminan
+objetos temporales y detienen/reinician participantes para comprobar fallos.
+No se eliminan volúmenes ni se ejecutan restauraciones durante estos comandos;
+conviene ejecutar `verificar` fuera de una sesión de edición.
 
 ## Relación de componentes
 
@@ -84,12 +88,13 @@ El dump lógico completo contiene los esquemas de autenticación, vistas,
 funciones, permisos, estilos y, en San Carlos, la procedencia de importación.
 Los roles son objetos del clúster, por eso se respaldan separadamente.
 El archivo de roles tiene permisos 600 y contiene verificadores de contraseña;
-permanece en `infraestructura/respaldos/<nodo>/` y se excluye de los ZIP.
+permanece en `respaldos/<nodo>/` y se excluye de los ZIP.
 
 En una restauración lógica a un clúster vacío, restaurar primero los roles y
-después la base. Para PITR o reconstrucción de un nodo, seguir el procedimiento
-de Andrés, revisar suscripciones/slots y reaplicar el contrato QGIS mediante
-`preparar`. Los scripts de resincronización originales pueden truncar copias;
+después la base. Para PITR o reconstrucción de un campus, usar
+`bash sigtec.sh recuperar` según [recuperación integral](RECUPERACION_INTEGRAL.md):
+resuelve las ramas 2PC antes de resincronizar y recupera los objetos no replicados.
+Los scripts de resincronización originales pueden truncar copias;
 se ejecutan como una operación de recuperación explícita, nunca al iniciar QGIS.
 
 Este trabajo verifica la creación y contenido de los respaldos añadidos. La
@@ -98,6 +103,7 @@ prueba integral de PITR y de pérdida de un nodo se realizó después con
 
 ## Límite de esta integración
 
-El adaptador SQL de vistas y autenticación sigue separado para coordinarlo con
-Brady. La integración con Andrés está operativa. 2PC se implementa por separado
-([diseño](TRANSACCIONES_2PC.md)); los datos OSM no son un inventario oficial.
+Las migraciones SQL de vistas y autenticación conservan el contrato v1. Brady
+integra 2PC y recuperación sin cambiar esa interfaz ([diseño](TRANSACCIONES_2PC.md)).
+La integración está operativa; los datos OSM son una referencia comunitaria.
+El video y su enlace en el informe siguen pendientes.

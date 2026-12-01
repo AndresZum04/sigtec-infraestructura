@@ -1,6 +1,6 @@
 # SIG-TEC · QGIS e integración distribuida
 
-**Entrega individual de Kay · v1.0.0 · Campus inicial: San Carlos**
+**Proyecto integrado de Andrés, Kay y Brady · contrato v1.0.0 · Campus inicial: San Carlos**
 
 Complemento de QGIS para autenticar usuarios contra un nodo central, conectarlos
 al campus autorizado y administrar ocho capas geográficas institucionales.
@@ -25,9 +25,12 @@ Mantiene el [contrato v1](docs/CONTRATO_BRADY.md) sin cambios.
 - 358 objetos de referencia de OpenStreetMap, con fuente y procedencia registradas.
 - Fuentes de la infraestructura original de Andrés con commit y hashes identificados.
 
-La [entrega individual de Kay](docs/ENTREGA_KAY.md) cubre software, integración y
- documentación. El video se pospone expresamente; 2PC y la aceptación integral
- del proyecto grupal se incorporan después.
+La infraestructura de Andrés, QGIS de Kay y 2PC/recuperación de Brady están
+integrados en `main`. El informe grupal está disponible en
+[PDF](docs/Documentacion_SIGTEC.pdf) y [Word](docs/Documentacion_SIGTEC.docx).
+El cierre pendiente es grabar el video de máximo 10 minutos, agregar su enlace
+al informe y entregar los fuentes, la documentación y el video en Moodle.
+La [guía de grabación](docs/GUION_DEMOSTRACION.md) incluye tiempos, clics y comandos.
 
 ## Inicio rápido
 
@@ -37,7 +40,7 @@ Se verificó QGIS 3.44.15 en Mac Apple Silicon. En Windows se usa Git Bash y el
 entorno Python de QGIS; su instalación debe verificarse en ese sistema.
 
 ```sh
-git clone --branch kay/qgis-v1 https://github.com/AndresZum04/sigtec-infraestructura.git
+git clone --branch main https://github.com/AndresZum04/sigtec-infraestructura.git
 cd sigtec-infraestructura
 bash sigtec.sh preparar
 ```
@@ -46,6 +49,17 @@ La infraestructura ya está incluida; no hace falta clonar otro repositorio.
 `preparar` inicia los nodos, configura la replicación y los permisos, conserva
 estilos existentes, importa sin duplicar datos y copia el complemento al perfil
 local. Genera cuentas de demostración en `.local/acceso_qgis.txt`.
+
+Para una instalación ya preparada, iniciar y comprobar el sistema con:
+
+```sh
+bash sigtec.sh iniciar
+bash sigtec.sh 2pc estado
+```
+
+`iniciar` conserva los datos y comprueba las vistas, los estilos y la replicación.
+Después de actualizar una instalación anterior que aún no tenga el componente
+2PC, ejecutar una vez `bash sigtec.sh preparar`.
 
 En Mac se detecta QGIS LTR automáticamente. Para otra ubicación:
 
@@ -122,6 +136,7 @@ Para comprobar fuentes y construir instalables sin QGIS ni bases activas:
 
 ```sh
 python3 -m unittest discover -s pruebas -p test_fuentes.py -v
+python3 -m unittest discover -s pruebas -p test_2pc_fuentes.py -v
 python3 scripts/instalar_complemento.py --solo-zip
 python3 scripts/empaquetar_entrega.py
 python3 pruebas/test_paquete_integrado.py
@@ -157,10 +172,11 @@ puerto 5432. El nodo central de autenticación es distinto del campus de Cartago
 
 | Documento | Contenido |
 |---|---|
-| [Entrega individual](docs/ENTREGA_KAY.md) | Alcance cerrado de esta versión y límites |
+| [Informe grupal PDF](docs/Documentacion_SIGTEC.pdf) / [Word](docs/Documentacion_SIGTEC.docx) | Documento integrado con referencias; falta incorporar el enlace del video |
+| [Entrega de Kay](docs/ENTREGA_KAY.md) | Alcance del componente QGIS y límites |
 | [Contrato v1 para Brady](docs/CONTRATO_BRADY.md) | Autenticación, columnas, operaciones, errores y estilos |
 | [Contrato JSON](integracion/contrato_v1.json) | Interfaz verificable por código |
-| [Continuidad para Brady](docs/CONTINUIDAD_BRADY.md) | Pasos concretos para continuar sin rehacer QGIS |
+| [Continuidad para Brady](docs/CONTINUIDAD_BRADY.md) | Estado integrado y criterios de compatibilidad |
 | [Integración con Andrés](docs/INTEGRACION_ANDRES.md) | Infraestructura, preparación y respaldos |
 | [Verificación](docs/VERIFICACION.md) | Evidencias reales y límites de las pruebas |
 | [Datos y procedencia](datos/README.md) | Clasificación, atribución y límites del inventario |
@@ -191,8 +207,18 @@ un despliegue institucional.
 ## Distribución
 
 Los scripts generan en `dist/` el complemento `SIGTEC_QGIS.zip`, la entrega
-individual `SIGTEC_proyecto.zip` y `SHA256SUMS.txt`. El paquete conjunto incorpora
-los fuentes de Andrés; los accesos y datos de ejecución quedan excluidos.
+integrada `SIGTEC_proyecto.zip` y `SHA256SUMS.txt`. El paquete conjunto incorpora
+los fuentes de los tres integrantes, el informe Word/PDF y la guía del video;
+los accesos y datos de ejecución quedan excluidos. Para generarlo:
+
+```sh
+python3 scripts/instalar_complemento.py --solo-zip
+python3 scripts/empaquetar_entrega.py
+python3 pruebas/test_paquete_integrado.py
+```
+
+Después de agregar el enlace del video al informe, regenerar el PDF y este ZIP.
+Los archivos de `dist/` se generan localmente y no se versionan en Git.
 
 La infraestructura original se conserva en `docker-compose.yml`, `init/` y los scripts originales; su procedencia
 está en `docs/infraestructura_origen.json`. La implementación de Kay se elaboró

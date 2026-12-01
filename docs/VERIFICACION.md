@@ -1,4 +1,26 @@
-# Verificación de la entrega de Kay · v1.0.0
+# Verificación de SIG-TEC integrado · contrato v1.0.0
+
+## Revisión integrada en Mac — 30 de noviembre de 2026
+
+Sobre `main`, con los componentes de Andrés, Kay y Brady integrados:
+
+- **39 pruebas aprobadas**: 6 de fuentes, 8 de fuentes 2PC, 4 de distribución,
+  11 reales de QGIS y 10 reales de 2PC.
+- Contrato 1.0.0 válido en los seis nodos; ocho vistas por nodo, ids y geometrías válidos.
+- Los seis nodos conservan los mismos 358 objetos OSM, 40 tablas y ocho estilos.
+- Se instaló el componente 2PC en la instalación local anterior y se comprobó
+  que los ensayos eliminan sus objetos temporales.
+- El ZIP integrado incluye los componentes, el informe Word/PDF y la documentación;
+  las credenciales locales quedan excluidas.
+
+Salida de las pruebas reales, contrato y estado final:
+[`revision_integrada_20261130.txt`](revision_integrada_20261130.txt).
+Las pruebas de fuentes y paquete se vuelven a ejecutar al preparar los artefactos.
+
+La reconstrucción y el PITR se acreditan con las evidencias de Brady del
+29 de noviembre descritas abajo; no se repitieron esas pruebas destructivas en
+Mac. Los registros fechados del 15 de noviembre describen la entrega inicial.
+El video integral y su enlace en el informe siguen pendientes.
 
 ## 2PC y recuperación integral (Brady) — 29 de noviembre de 2026
 
@@ -133,7 +155,6 @@ reales del campus. Para preparar este entorno desde cero, seguir el README.
 - Las pruebas de esta sección (Kay) no acreditan 2PC ni recuperación; esas se
   acreditan arriba. No se probaron particiones de red, alta concurrencia ni un
   despliegue institucional.
-- El contrato SQL de referencia debe coordinarse con Brady antes de fusionar
-  implementaciones. La recuperación integral debe incluir roles, vistas,
-  permisos, procedencia y la distribución de estilos.
+- La integración de Brady conserva el contrato v1 e incluye recuperación de
+  roles, vistas, permisos, procedencia y estilos; ver la evidencia fechada.
 - El guion del video está preparado; el video integral del equipo no se grabó.

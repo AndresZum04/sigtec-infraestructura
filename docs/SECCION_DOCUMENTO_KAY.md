@@ -11,8 +11,8 @@ de referencia es San Carlos.
 La infraestructura base de Docker, PostgreSQL/PostGIS y replicación proviene del
 repositorio de Andrés. El complemento, estilos, formularios y pruebas se encuentran
 en la carpeta de trabajo de Kay. Como no había un contrato de vistas y acceso
-disponible, se implementó un adaptador SQL separado en `integracion/` que debe
-coordinarse con la implementación de Brady.
+disponible, se implementó un adaptador SQL separado en `integracion/`. Brady
+integró 2PC y recuperación conservando esa interfaz v1.
 
 ## Flujo de acceso
 

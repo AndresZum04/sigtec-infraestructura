@@ -245,17 +245,16 @@ permisos, estilos y procedencia. Después de PITR o resincronización se revisan
 slots/suscripciones y se reaplica la preparación. No se ejecutan recuperaciones
 ni truncados desde el complemento.
 
-## 8. Entrega y trabajo de Brady
+## 8. Estado de la entrega integrada
 
-| Kay entrega | Brady continúa |
-|---|---|
-| Complemento, formularios, estilos, contrato y pruebas | Integrar transacciones distribuidas/2PC |
-| Vistas/disparadores funcionales de referencia | Conservarlos o adaptar su implementación manteniendo v1 |
-| Integración con la infraestructura de Andrés | Coordinar con Andrés la recuperación de la versión final |
-| Manual y sección del informe | Añadir su diseño, pruebas y documentación al informe grupal |
+El componente QGIS de Kay está integrado con los seis nodos de Andrés y con
+2PC/recuperación de Brady. Las migraciones `03_2pc_central.sql` y
+`04_2pc_participante.sql` mantienen este contrato; el complemento sigue editando
+localmente a través de las mismas ocho vistas.
 
-La grabación del video se pospone por solicitud de Kay. No bloquea la entrega de
-estos fuentes y del contrato para que Brady avance.
+El informe está en `docs/Documentacion_SIGTEC.docx` y su PDF. El cierre pendiente
+es grabar el video grupal, agregar su enlace al informe y entregar los archivos.
+Ver `docs/GUION_DEMOSTRACION.md`.
 
 ## 9. Aceptación y evolución
 

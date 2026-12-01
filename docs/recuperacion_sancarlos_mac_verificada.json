@@ -1,0 +1,13 @@
+{
+  "nodo": "sancarlos",
+  "tipo": "reconstruccion",
+  "falla_simulada": true,
+  "objetos_antes": 364,
+  "objetos_despues": 364,
+  "capas_iguales": true,
+  "cluster": true,
+  "contrato": true,
+  "ramas_preparadas": 0,
+  "revision_2pc": 0,
+  "verificado_en_utc": "2026-12-01T03:42:43.544013+00:00"
+}

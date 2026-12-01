@@ -97,7 +97,13 @@ def restaurar_locales(nodo):
     restaurados = []
     for esquema in LOCALES:
         if f"SCHEMA - {esquema} " in contenido and sql_admin(nodo, f"SELECT to_regnamespace('{esquema}') IS NULL;") == "t":
-            ejecutar(["docker", "exec", f"sigtec-{nodo}", "pg_restore", "-U", "postgres", "-d", "sigtec", "-n", esquema, dump])
+            # pg_restore -n restaura los objetos, pero no crea el esquema ni su ACL:
+            # se seleccionan del índice del dump todas las entradas del esquema.
+            entradas = [linea for linea in contenido.splitlines() if not linea.startswith(";")
+                        and f" {esquema} " in linea]
+            ejecutar(["docker", "exec", "-i", f"sigtec-{nodo}", "pg_restore", "-U", "postgres", "-d", "sigtec",
+                      "--single-transaction", "-L", "/dev/stdin", dump],
+                     input="\n".join(entradas) + "\n", text=True, encoding="utf-8")
             restaurados.append(esquema)
     if "TABLE DATA sigtec_2pc registro_local" in contenido and sql_admin(nodo, "SELECT count(*) FROM sigtec_2pc.registro_local;") == "0":
         ejecutar(["docker", "exec", f"sigtec-{nodo}", "pg_restore", "-U", "postgres", "-d", "sigtec", "-a",
